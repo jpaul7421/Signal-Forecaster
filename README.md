@@ -324,3 +324,5 @@ ticker.
 - Edges are pairwise correlations, so an indirect relationship can appear as a
   direct edge.
 - No transaction costs, position sizing or risk model.
+
+AI assistance: Claude Sonnet 5.5
