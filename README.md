@@ -99,7 +99,9 @@ The "Architecture" section below gives the files and costs for each.
 
 ```bash
 ./demo.sh          # guided walkthrough, press Enter between steps
-./demo.sh --fast   # same, no pauses
+./demo.sh --fast   # same, no pauses (also: make demo)
+
+Browser demo: open web/index.html (captured real program output; GitHub Pages: Settings, Pages, deploy from main, then /web/).
 ./demo_record.sh   # for screen recording: types commands itself, about a minute
 ```
 

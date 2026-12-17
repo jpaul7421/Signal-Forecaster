@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>signal-forecaster demo</title>
+<style>
+body{font-family:system-ui,sans-serif;max-width:1000px;margin:24px auto;padding:0 16px;color:#1a1a1a}
+h1{margin-bottom:4px}.sub{color:#555;margin-top:0}
+.controls{display:flex;gap:14px;flex-wrap:wrap;align-items:end;margin:18px 0}
+label{display:flex;flex-direction:column;font-size:13px;color:#444;gap:4px}
+select{font-size:15px;padding:6px 8px}
+.tabs button{font-size:14px;padding:7px 12px;border:1px solid #bbb;background:#f6f6f6;cursor:pointer}
+.tabs button.on{background:#1a1a1a;color:#fff}
+pre{background:#101418;color:#d6e2ee;padding:14px;overflow:auto;font-size:12.5px;line-height:1.35;border-radius:6px;min-height:200px}
+.note{font-size:13px;color:#555;border-left:3px solid #bbb;padding-left:10px;margin-top:18px}
+code{background:#eee;padding:1px 4px}
+</style></head><body>
+<h1>signal-forecaster</h1>
+<p class="sub">C++17 candlestick-pattern forecaster &middot; CS 210 final project &middot; Jasmine Paul &amp; Nikki Mandendiyan</p>
+<div class="controls">
+<label>Ticker<select id="t"><option>AAPL</option><option>AMD</option><option>MSFT</option><option selected>NVDA</option><option>SPY</option></select></label>
+<label>Horizon (trading days)<select id="h"><option>1</option><option>3</option><option selected>5</option><option>10</option></select></label>
+<div class="tabs" id="tabs">
+<button data-v="forecast" class="on">Forecast</button>
+<button data-v="regime">Volatility regime (AVL tree)</button>
+<button data-v="volume">Volume regime (AVL tree)</button>
+<button data-v="peers">Peers (graph + Dijkstra)</button>
+<button data-v="scan">Scan all tickers (heap)</button></div></div>
+<div id="cmd" style="font-family:monospace;font-size:13px;color:#555"></div>
+<pre id="out"></pre>
+<p class="note">Every block of output here was captured from the real C++ program (<code>signal-forecaster</code>) running on the bundled simulated data, one run per ticker and horizon, then saved into this page. The browser does not run the C++ code, so build and run the program (<code>make demo</code>) to see it live. Data is simulated; this is not financial advice.</p>
+<script src="data.js"></script>
+<script>
+let v='forecast';const $=i=>document.getElementById(i);
+function show(){const t=$('t').value,h=$('h').value;let o,c;
+if(v=='forecast'){o=SF[t].forecast[h];c=`./signal-forecaster --ticker ${t} --horizon ${h} --top-k 5`}
+else if(v=='regime'){o=SF[t].regime;c=`sf> set ticker ${t}  |  regime`}
+else if(v=='volume'){o=SF[t].volume;c=`sf> set ticker ${t}  |  regime volume`}
+else if(v=='peers'){o=SF[t].peers;c=`sf> peers ${t}`}
+else{o=SF._scan[h];c=`./signal-forecaster --scan --horizon ${h}`}
+$('cmd').textContent='$ '+c;$('out').textContent=o}
+$('t').onchange=$('h').onchange=show;
+$('tabs').onclick=e=>{if(e.target.dataset.v){v=e.target.dataset.v;[...$('tabs').children].forEach(b=>b.classList.toggle('on',b==e.target));show()}};
+show();
+</script></body></html>

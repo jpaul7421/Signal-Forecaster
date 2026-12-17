@@ -29,7 +29,9 @@ TEST_BIN := $(BUILD)/test_all
 GEN_BIN  := $(BUILD)/generate_data
 
 # Fail loudly on any leak or undefined behaviour.
-SAN_ENV := ASAN_OPTIONS=detect_leaks=1:abort_on_error=0 \
+# Leak detection is Linux-only (Apple's sanitizer rejects it), so enable it there.
+LEAKS := $(if $(filter Linux,$(shell uname -s)),1,0)
+SAN_ENV := ASAN_OPTIONS=detect_leaks=$(LEAKS):abort_on_error=0 \
            UBSAN_OPTIONS=print_stacktrace=1:halt_on_error=1
 
 .PHONY: all test check release data clean
@@ -77,3 +79,10 @@ clean:
 	rm -rf $(BUILD) $(BIN) $(REL_BIN)
 
 -include $(DBG_OBJS:.o=.d) $(REL_OBJS:.o=.d) $(TEST_OBJ:.o=.d)
+
+.PHONY: demo record
+demo: $(BIN)
+	@./demo.sh --fast
+
+record: $(BIN)
+	@./demo_record.sh
