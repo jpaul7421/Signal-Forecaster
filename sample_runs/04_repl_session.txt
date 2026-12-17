@@ -1,0 +1,66 @@
+ signal-forecaster interactive mode - type 'help' for commands
+ ticker=NVDA horizon=5 top-k=5 min-matches=8
+sf> regime
+ Volatility regime index for NVDA (+5d outcomes): 475 setups, tree height 11
+   now: 31.91% = 15th percentile of history (18.67% .. 72.41%)
+   by quartile:
+     Q1   18.67% .. 36.83%    118 setups | win  36.4% | avg  -1.73% | best +15.00% | worst -12.37%
+     Q2   36.83% .. 42.70%    119 setups | win  52.1% | avg  +1.10% | best +19.19% | worst -16.14%
+     Q3   42.70% .. 50.28%    119 setups | win  43.7% | avg  -0.73% | best +16.84% | worst -23.26%
+     Q4   50.28% .. 72.41%    119 setups | win  52.9% | avg  +2.65% | best +27.66% | worst -18.17%
+   range query 25.53% .. 38.29% (around now):
+      114 setups | win  42.1% | avg  -0.87% | best +16.76% | worst -11.60%
+sf> peers AMD
+ Lead-lag graph: 5 tickers, 7 edges (lags 1-3d, |corr| >= 3.0 standard errors, 500 aligned days)
+   MSFT  -> AAPL  lag 1d | corr +0.38 | beta +0.42
+   NVDA  -> AMD   lag 1d | corr +0.32 | beta +0.36
+   SPY   -> AAPL  lag 1d | corr +0.24 | beta +0.39
+   SPY   -> MSFT  lag 1d | corr +0.22 | beta +0.31
+   SPY   -> NVDA  lag 2d | corr +0.18 | beta +0.46
+   SPY   -> AMD   lag 1d | corr +0.15 | beta +0.45
+   AAPL  -> AMD   lag 1d | corr +0.15 | beta +0.28
+
+ Who AMD follows (Dijkstra strongest paths, up to 2 hops):
+   AAPL -> AMD              lag 1d | strength +0.15 | leader move  +3.06% | boost  +0.19%
+   MSFT -> AAPL -> AMD      lag 2d | strength +0.06 | leader move  +3.99% | boost  +0.04%
+   NVDA -> AMD              lag 1d | strength +0.32 | leader move  +0.90% | boost  +0.15%
+   SPY -> AMD               lag 1d | strength +0.15 | leader move  +0.55% | boost  +0.06%
+   => peer boost +0.44% over +5d
+
+ Who AMD leads (BFS tiers):
+   nobody
+sf> set horizon 3
+ ticker=NVDA horizon=3 top-k=5 min-matches=8
+sf> scan
+================================================================================================
+ signal-forecaster | NVDA | horizon +3d | as of 2026-11-13 | close 180.51
+================================================================================================
+ Universe   AAPL AMD MSFT NVDA SPY  (500 bars for NVDA, 2024-11-18 .. 2026-11-13)
+ Regime     realized vol 31.9% (15th pct) | volume 0.82x avg (47th pct)
+ Levels     support 172.89 | resistance 206.18 (20-bar window) | 5-bar high
+ Baseline   477 setups | win 50.7% | avg +0.18% per 3d
+ Similar vol (25.5% .. 38.3%): 116 setups | win 45.7% | avg -0.56%
+
+ Top-5 signals active on 2026-11-13 (ranked by conviction)
+-------------------------------------------------------------------------------------------
+   #  Signal                    k  Matches   Win %  ExpRet %   Peer %   Fcst %   Conv  Call
+-------------------------------------------------------------------------------------------
+   1  UP>DOJI                   2       16    50.0     +0.86    +0.92    +1.55   0.97  LONG
+   2  UP>UP>DOJI                3        9    44.4     +0.16    +0.92    +1.09   0.51  LONG
+   3  DOJI_VOL_NORM             1       23    26.1     -1.99    +0.92    -0.51   0.51  SHORT
+   4  DOJI                      1       38    39.5     -0.85    +0.92    +0.25   0.29  LONG
+   5  UP>DOJI_VOL_NORM          2        9    33.3     -1.23    +0.92    +0.35   0.18  LONG
+-------------------------------------------------------------------------------------------
+   6 active signatures, 1 skipped with fewer than 8 matches
+
+ Peer-graph boost for NVDA: +0.92% over +3d
+   SPY -> NVDA              lag 2d | strength +0.18 | leader move  +1.99% | boost  +0.92%
+
+ Walk-forward check for NVDA (out of sample from 2026-01-30, 197 matured bars, +3d calls)
+   pattern only      197 calls | hit rate  46.2% | avg signed return  -0.50%
+   pattern + peers   197 calls | hit rate  53.8% | avg signed return  +0.18%
+   always long       197 calls | hit rate  50.3% | avg signed return  -0.32%
+================================================================================================
+sf> undo
+ restored: ticker=NVDA horizon=5 top-k=5 min-matches=8
+sf> quit

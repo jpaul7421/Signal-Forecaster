@@ -1,0 +1,30 @@
+================================================================================================
+ signal-forecaster | AAPL | horizon +1d | as of 2026-11-13 | close 410.95
+================================================================================================
+ Universe   AAPL AMD MSFT NVDA SPY  (500 bars for AAPL, 2024-11-18 .. 2026-11-13)
+ Regime     realized vol 30.2% (83rd pct) | volume 0.66x avg (17th pct)
+ Levels     support 380.69 | resistance 426.15 (20-bar window) | 5-bar high
+ Baseline   479 setups | win 55.7% | avg +0.13% per 1d
+ Similar vol (24.1% .. 36.2%): 211 setups | win 56.4% | avg +0.09%
+
+ Top-5 signals active on 2026-11-13 (ranked by conviction)
+-------------------------------------------------------------------------------------------
+   #  Signal                    k  Matches   Win %  ExpRet %   Peer %   Fcst %   Conv  Call
+-------------------------------------------------------------------------------------------
+   1  UP                        1      183    65.0     +0.29    +0.46    +0.74   6.26  LONG
+   2  GAP_UP                    2       46    78.3     +0.89    +0.46    +1.24   4.83  LONG
+   3  DN>UP>UP                  3       39    66.7     +0.57    +0.46    +0.96   3.43  LONG
+   4  UP_VOL_DRY                1       49    67.3     +0.36    +0.46    +0.80   3.41  LONG
+   5  GAP_UP_VOL_DRY            2        8    75.0     +0.75    +0.46    +0.90   1.52  LONG
+-------------------------------------------------------------------------------------------
+   6 active signatures, 1 skipped with fewer than 8 matches
+
+ Peer-graph boost for AAPL: +0.46% over +1d
+   MSFT -> AAPL             lag 1d | strength +0.38 | leader move  +1.50% | boost  +0.38%
+   SPY -> AAPL              lag 1d | strength +0.24 | leader move  +0.55% | boost  +0.08%
+
+ Walk-forward check for AAPL (out of sample from 2026-01-30, 199 matured bars, +1d calls)
+   pattern only      199 calls | hit rate  63.8% | avg signed return  +0.39%
+   pattern + peers   199 calls | hit rate  65.3% | avg signed return  +0.54%
+   always long       199 calls | hit rate  62.3% | avg signed return  +0.31%
+================================================================================================
